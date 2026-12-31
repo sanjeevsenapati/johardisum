@@ -14,6 +14,7 @@ import {
   Scale,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { OrgName } from './OrgName';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -189,7 +190,7 @@ export function Navbar() {
             <BrandLogo size={38} className="shrink-0 sm:w-[42px] sm:h-[42px] transition-transform group-hover:scale-105" />
             <div className="min-w-0">
               <div className="font-display text-xs sm:text-base font-bold tracking-tight text-emerald-950 truncate">
-                {t.orgName}
+                <OrgName variant="light" />
               </div>
               <div className="text-[10px] sm:text-[11px] font-medium text-stone-500 truncate">
                 {t.orgShortLocation}

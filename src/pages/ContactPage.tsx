@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapPin, Mail, Phone, MessageCircle, Send, CheckCircle2 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { OrgName } from '../components/OrgName';
 import { useStore } from '../context/StoreContext';
 
 export function ContactPage() {
@@ -37,7 +38,7 @@ export function ContactPage() {
             <div className="lg:col-span-5 space-y-6">
               <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 space-y-5">
                 <h2 className="font-display text-2xl font-bold text-emerald-950">
-                  {settings.organisationName}
+                  <OrgName variant="light" />
                 </h2>
 
                 <div className="flex items-start gap-3 text-sm text-stone-700">

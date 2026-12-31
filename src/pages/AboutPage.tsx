@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/PageHeader';
+import { OrgName } from '../components/OrgName';
 import { useStore } from '../context/StoreContext';
 import { CheckCircle2, Compass, Target, Users, Shield } from 'lucide-react';
 
@@ -42,7 +43,9 @@ export function AboutPage() {
               <dl className="space-y-3 text-sm">
                 <div className="border-b border-stone-200 pb-2">
                   <dt className="text-xs font-semibold uppercase text-stone-500">Official Name</dt>
-                  <dd className="font-semibold text-stone-900">{settings.organisationName}</dd>
+                  <dd className="font-semibold text-stone-900">
+                    <OrgName variant="light" />
+                  </dd>
                 </div>
                 <div className="border-b border-stone-200 pb-2">
                   <dt className="text-xs font-semibold uppercase text-stone-500">Type</dt>

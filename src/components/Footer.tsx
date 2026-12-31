@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { OrgName } from './OrgName';
 import { useStore } from '../context/StoreContext';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
@@ -56,7 +57,7 @@ export function Footer() {
               <BrandLogo size={44} />
               <div>
                 <h2 className="font-display text-lg font-bold text-white">
-                  {t.orgName}
+                  <OrgName variant="dark" />
                 </h2>
                 <p className="text-xs text-amber-400 font-medium">
                   {t.orgShortLocation}
@@ -208,7 +209,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
           <p>
-            © {currentYear} {t.orgName}. {t.footer.rightsReserved}
+            © {currentYear} <OrgName variant="dark" />. {t.footer.rightsReserved}
           </p>
           <div className="flex items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">

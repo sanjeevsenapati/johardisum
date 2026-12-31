@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search, Filter, Award, Users } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { OrgName } from '../components/OrgName';
 import { useStore } from '../context/StoreContext';
 import { Member } from '../types';
 
@@ -89,7 +90,7 @@ export function MembersPage() {
                   </div>
                   <h2 className="mt-3 font-display text-2xl font-bold">{president.name}</h2>
                   <p className="mt-1 text-xs text-emerald-200">
-                    JOHARDISUM DEVELOPMENT OF ODISHA
+                    <OrgName variant="dark" />
                   </p>
                 </div>
               )}

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { AnnouncementSection } from '../components/AnnouncementSection';
+import { OrgName } from '../components/OrgName';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -90,7 +91,7 @@ const FOCUS_AREAS = [
 ];
 
 export function HomePage() {
-  const { settings, members, activities, events, submitEnquiry } = useStore();
+  const { members, activities, events, submitEnquiry } = useStore();
   const { lang } = useLanguage();
   const t = TRANSLATIONS[lang];
   const [contactForm, setContactForm] = useState({
@@ -214,7 +215,9 @@ export function HomePage() {
                     <h3 className="font-display text-lg font-bold text-stone-900">
                       {t.home.coreVision}
                     </h3>
-                    <p className="text-xs text-stone-500">{t.orgName}</p>
+                    <p className="text-xs text-stone-500">
+                      <OrgName variant="light" />
+                    </p>
                   </div>
                 </div>
                 <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -524,7 +527,9 @@ export function HomePage() {
                 Reach Our Office in Gobarghati
               </h2>
               <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-3 text-sm text-stone-700">
-                <p className="font-bold text-emerald-950">{settings.organisationName}</p>
+                <p className="font-bold text-emerald-950">
+                  <OrgName variant="light" />
+                </p>
                 <p>
                   Surya Market Complex, Gobarghati
                   <br />
