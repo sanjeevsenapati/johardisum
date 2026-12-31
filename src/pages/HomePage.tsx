@@ -232,7 +232,7 @@ export function HomePage() {
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stone-200 text-xs">
                   <div className="rounded-lg bg-white p-3 border border-stone-200">
-                    <div className="font-bold text-emerald-900 text-lg">20</div>
+                    <div className="font-bold text-emerald-900 text-lg">{members.length}</div>
                     <div className="text-stone-600">{t.home.execMembersCountLabel}</div>
                   </div>
                   <div className="rounded-lg bg-white p-3 border border-stone-200">
