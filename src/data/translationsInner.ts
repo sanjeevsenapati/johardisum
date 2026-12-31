@@ -1,5 +1,27 @@
 import { Language } from '../context/LanguageContext';
 
+export const MEMBER_NAME_OR: Record<string, string> = {
+  'Jagadish Hessa': 'ଜଗଦୀଶ ହେସା',
+  'Nandi Kerai': 'ନନ୍ଦୀ କେରାଇ',
+  'Dinabandhu Hembrom': 'ଦୀନବନ୍ଧୁ ହେମ୍ବ୍ରମ୍',
+  'Sarat Jaris': 'ଶରତ ଜାରିସ୍',
+  'Kalicharan Purty': 'କାଳୀଚରଣ ପୂର୍ତ୍ତି',
+  'Laba Gagrai': 'ଲବ ଗାଗରାଇ',
+  'Rauf Mundla': 'ରୌଫ୍ ମୁଣ୍ଡଲା',
+  'Raghun Hembrom': 'ରଘୁନ୍ ହେମ୍ବ୍ରମ୍',
+  'Chaitanya Munda': 'ଚୈତନ୍ୟ ମୁଣ୍ଡା',
+  'Kisan Samad': 'କିଷାନ୍ ସମାଦ',
+  'Sundar Kumar Tiyu': 'ସୁନ୍ଦର କୁମାର ତିୟୁ',
+  'Turi Laguri': 'ତୁରୀ ଲାଗୁରୀ',
+  'Deben Munda': 'ଦେବେନ୍ ମୁଣ୍ଡା',
+  'Budhram Purty': 'ବୁଧରାମ ପୂର୍ତ୍ତି',
+  'Trinath Purty': 'ତ୍ରିନାଥ ପୂର୍ତ୍ତି',
+  'Matei Alda': 'ମାତେଇ ଆଲ୍ଡା',
+  'Jatin Hembrom': 'ଯତୀନ୍ ହେମ୍ବ୍ରମ୍',
+  'Dubulia Banara': 'ଦୁବୁଲିଆ ବାନାରା',
+  'Matei Jamuda': 'ମାତେଇ ଜାମୁଦା',
+};
+
 export const DESIGNATION_OR: Record<string, string> = {
   All: 'ସମସ୍ତ ପଦବୀ',
   President: 'ସଭାପତି',

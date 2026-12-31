@@ -4,7 +4,7 @@ import { PageHeader } from '../components/PageHeader';
 import { OrgName } from '../components/OrgName';
 import { useStore } from '../context/StoreContext';
 import { useLanguage } from '../context/LanguageContext';
-import { DESIGNATION_OR, INNER_TEXT } from '../data/translationsInner';
+import { DESIGNATION_OR, INNER_TEXT, MEMBER_NAME_OR } from '../data/translationsInner';
 import { Member } from '../types';
 
 const DESIGNATIONS = [
@@ -54,6 +54,9 @@ export function MembersPage() {
   const formatDesignation = (d: string) =>
     lang === 'or' ? DESIGNATION_OR[d] ?? d : d === 'All' ? 'All Designations' : d;
 
+  const formatName = (name: string) =>
+    lang === 'or' ? MEMBER_NAME_OR[name] ?? name : name;
+
   const sortedMembers = useMemo(
     () => [...members].sort((a, b) => a.order - b.order),
     [members]
@@ -64,8 +67,11 @@ export function MembersPage() {
   const secretary = sortedMembers.find((m) => m.designation === 'Secretary');
 
   const filteredMembers = useMemo(() => {
+    const q = search.trim().toLowerCase();
     return sortedMembers.filter((m) => {
-      const matchesSearch = m.name.toLowerCase().includes(search.trim().toLowerCase());
+      const orName = MEMBER_NAME_OR[m.name] ?? '';
+      const matchesSearch =
+        m.name.toLowerCase().includes(q) || orName.toLowerCase().includes(q);
       const matchesDesignation =
         designationFilter === 'All' || m.designation === designationFilter;
       return matchesSearch && matchesDesignation;
@@ -94,7 +100,9 @@ export function MembersPage() {
                     <Award className="h-3.5 w-3.5" />
                     <span>{formatDesignation(president.designation)}</span>
                   </div>
-                  <h2 className="mt-3 font-display text-2xl font-bold">{president.name}</h2>
+                  <h2 className="mt-3 font-display text-2xl font-bold">
+                    {formatName(president.name)}
+                  </h2>
                   <p className="mt-1 text-xs text-emerald-200">
                     <OrgName variant="dark" />
                   </p>
@@ -110,7 +118,7 @@ export function MembersPage() {
                     >
                       <AvatarInitials member={leader} />
                       <h3 className="mt-4 font-display text-xl font-bold text-stone-900">
-                        {leader.name}
+                        {formatName(leader.name)}
                       </h3>
                       <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
                         {formatDesignation(leader.designation)}
@@ -177,7 +185,7 @@ export function MembersPage() {
                     </div>
                     <AvatarInitials member={member} />
                     <h3 className="mt-3 font-display text-lg font-bold text-stone-900">
-                      {member.name}
+                      {formatName(member.name)}
                     </h3>
                     <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
                       {formatDesignation(member.designation)}

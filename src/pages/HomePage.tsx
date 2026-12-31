@@ -25,6 +25,7 @@ import {
   CATEGORY_OR,
   DESIGNATION_OR,
   EVENT_OR_BY_ID,
+  MEMBER_NAME_OR,
   STATUS_OR,
 } from '../data/translationsInner';
 
@@ -447,7 +448,9 @@ export function HomePage() {
                         .join('')
                     )}
                   </div>
-                  <h3 className="font-display text-lg font-bold text-stone-900">{leader.name}</h3>
+                  <h3 className="font-display text-lg font-bold text-stone-900">
+                    {lang === 'or' ? MEMBER_NAME_OR[leader.name] ?? leader.name : leader.name}
+                  </h3>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
                     {lang === 'or'
                       ? DESIGNATION_OR[leader.designation] ?? leader.designation
