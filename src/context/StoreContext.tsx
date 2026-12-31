@@ -48,7 +48,7 @@ interface StoreContextValue extends StoreState {
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = 'johardisum_odisha_cms_v1';
+const STORAGE_KEY = 'johardisum_odisha_v2';
 
 const defaultState: StoreState = {
   settings: INITIAL_SETTINGS,

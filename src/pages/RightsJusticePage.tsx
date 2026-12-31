@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
-import { SceneIllustration } from '../components/Artwork';
 import { Scale, ShieldAlert, Landmark, Users, AlertTriangle, ArrowRight } from 'lucide-react';
 
 const RIGHTS_PILLARS = [
@@ -59,7 +58,11 @@ export function RightsJusticePage() {
               </div>
             </div>
             <div className="lg:col-span-6">
-              <SceneIllustration variant="rights" className="w-full h-auto rounded-2xl shadow-md" />
+              <img
+                src="./images/community-meeting.jpg"
+                alt="Community members gathered in a respectful circle for dialogue and rights awareness"
+                className="w-full h-80 object-cover rounded-2xl shadow-md"
+              />
             </div>
           </div>
 

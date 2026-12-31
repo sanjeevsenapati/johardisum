@@ -1,5 +1,4 @@
 import { PageHeader } from '../components/PageHeader';
-import { SceneIllustration } from '../components/Artwork';
 import { Trophy, Calendar, Users, Landmark, Award, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
@@ -68,7 +67,11 @@ export function SportsCulturePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <SceneIllustration variant="sports" className="w-full h-auto rounded-2xl shadow-md" />
+              <img
+                src="./images/sports-running-football.jpg"
+                alt="Young athletes running and playing football on a green rural ground"
+                className="w-full h-80 object-cover rounded-2xl shadow-md"
+              />
             </div>
           </div>
 
@@ -142,7 +145,11 @@ export function SportsCulturePage() {
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <SceneIllustration variant="culture" className="w-full h-auto rounded-xl" />
+                <img
+                  src="./images/culture-odisha-heritage.jpg"
+                  alt="Traditional Odisha evening cultural celebration and folk music"
+                  className="w-full h-64 object-cover rounded-xl shadow-md"
+                />
               </div>
             </div>
           </div>
@@ -156,16 +163,25 @@ export function SportsCulturePage() {
               </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {['Football', 'Cricket', 'Volleyball', 'Community Athletics'].map((sport) => (
+              {[
+                { sport: 'Football', img: './images/sports-running-football.jpg' },
+                { sport: 'Cricket', img: './images/hero-nature-community.jpg' },
+                { sport: 'Volleyball', img: './images/community-meeting.jpg' },
+                { sport: 'Community Athletics', img: './images/sports-running-football.jpg' },
+              ].map((item) => (
                 <div
-                  key={sport}
+                  key={item.sport}
                   className="rounded-2xl border border-stone-200 bg-stone-50 overflow-hidden"
                 >
-                  <SceneIllustration variant="sports" className="w-full h-40 object-cover" />
+                  <img
+                    src={item.img}
+                    alt={item.sport}
+                    className="w-full h-40 object-cover"
+                  />
                   <div className="p-4">
-                    <h3 className="font-display font-bold text-stone-900">{sport}</h3>
+                    <h3 className="font-display font-bold text-stone-900">{item.sport}</h3>
                     <p className="text-xs text-stone-500 mt-1">
-                      Placeholder slot — official event photographs will be added here.
+                      Placeholder visual — official tournament photographs will be added here.
                     </p>
                   </div>
                 </div>

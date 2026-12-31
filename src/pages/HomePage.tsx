@@ -16,7 +16,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { SceneIllustration } from '../components/Artwork';
 
 const FOCUS_AREAS = [
   {
@@ -167,7 +166,11 @@ export function HomePage() {
 
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl bg-emerald-900/60 border border-emerald-700/60 p-3 shadow-2xl animate-float-slow">
-                <SceneIllustration variant="hero" className="w-full h-auto rounded-xl" />
+                <img
+                  src="./images/hero-nature-community.jpg"
+                  alt="Rural Odisha community members walking along a sunlit green path"
+                  className="w-full h-64 sm:h-72 object-cover rounded-xl"
+                />
                 <div className="mt-3 rounded-xl bg-emerald-950/90 border border-emerald-800 px-4 py-3 text-xs text-emerald-100">
                   <p className="font-semibold text-amber-300">
                     “Our Strength is Unity. Our Purpose is Development. Our Commitment is to Society.”

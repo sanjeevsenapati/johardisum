@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
-import { SceneIllustration } from '../components/Artwork';
 import { HeartHandshake, Droplets, Leaf, HandHelping, FileCheck2, ArrowRight } from 'lucide-react';
 
 const WELFARE_PROGRAMS = [
@@ -62,7 +61,11 @@ export function SocialWelfarePage() {
               </Link>
             </div>
             <div className="lg:col-span-6">
-              <SceneIllustration variant="welfare" className="w-full h-auto rounded-2xl shadow-md" />
+              <img
+                src="./images/social-welfare-nature.jpg"
+                alt="Volunteers planting green saplings and supporting rural families"
+                className="w-full h-80 object-cover rounded-2xl shadow-md"
+              />
             </div>
           </div>
 
