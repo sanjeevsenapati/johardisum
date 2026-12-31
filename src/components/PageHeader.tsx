@@ -10,7 +10,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ eyebrow, title, description, breadcrumb }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-emerald-950 text-white py-14 sm:py-20">
+    <section className="relative overflow-hidden bg-emerald-950 text-white py-10 sm:py-16 lg:py-20">
       <div
         className="absolute inset-0 opacity-20"
         style={{

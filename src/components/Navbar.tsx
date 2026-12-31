@@ -149,15 +149,15 @@ export function Navbar() {
 
       {/* Single-row primary navigation */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 gap-4">
+        <div className="flex items-center justify-between h-16 sm:h-18 gap-3">
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-3 group min-w-0 shrink-0">
-            <BrandLogo size={42} className="shrink-0 transition-transform group-hover:scale-105" />
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 lg:flex-initial">
+            <BrandLogo size={38} className="shrink-0 sm:w-[42px] sm:h-[42px] transition-transform group-hover:scale-105" />
             <div className="min-w-0">
-              <div className="font-display text-sm sm:text-base font-bold tracking-tight text-emerald-950 truncate max-w-[200px] sm:max-w-[260px] xl:max-w-none">
+              <div className="font-display text-xs sm:text-base font-bold tracking-tight text-emerald-950 truncate">
                 {settings.organisationName}
               </div>
-              <div className="text-[11px] font-medium text-stone-500 truncate">
+              <div className="text-[10px] sm:text-[11px] font-medium text-stone-500 truncate">
                 Gobarghati, Jajpur, Odisha
               </div>
             </div>
@@ -373,7 +373,7 @@ export function Navbar() {
                     end={item.to === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `block rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                      `block rounded-xl px-3.5 py-3 text-sm font-semibold transition-colors ${
                         isActive
                           ? 'bg-emerald-900 text-white'
                           : 'text-stone-700 hover:bg-emerald-50 hover:text-emerald-900'

@@ -31,13 +31,13 @@ export function NewsEventsPage() {
 
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
             {STATUS_FILTERS.map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
                   statusFilter === st
                     ? 'bg-emerald-900 text-white'
                     : 'bg-stone-100 text-stone-700 hover:bg-stone-200'

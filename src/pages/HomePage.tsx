@@ -131,30 +131,30 @@ export function HomePage() {
               'radial-gradient(circle at 15% 25%, #ea580c 0%, transparent 40%), radial-gradient(circle at 85% 75%, #c89b3c 0%, transparent 42%)',
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-20 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/90 border border-emerald-700/80 px-3.5 py-1.5 text-xs font-semibold text-amber-300">
                 <Sparkles className="h-3.5 w-3.5 text-orange-400" />
                 <span>Gobarghati • Danagadi • Jajpur • Odisha</span>
               </div>
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold leading-tight tracking-tight text-white">
+              <h1 className="font-display text-2xl sm:text-5xl lg:text-[52px] font-bold leading-tight tracking-tight text-white">
                 {settings.heroHeading}
               </h1>
-              <p className="text-base sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
                 {settings.heroSubheading}
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
                 <Link
                   to="/mission"
-                  className="inline-flex items-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:bg-orange-700 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white shadow-lg hover:bg-orange-700 transition-colors"
                 >
                   <span>Explore Our Mission</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/join"
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 border border-white/25 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
                 >
                   <span>Become a Member</span>
                 </Link>
@@ -385,22 +385,22 @@ export function HomePage() {
             JOHARDISUM DEVELOPMENT OF ODISHA and contribute your time, skills and ideas towards
             building a stronger society.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               to="/join"
-              className="rounded-full bg-emerald-950 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-900 transition-colors shadow-md"
+              className="rounded-full bg-emerald-950 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white hover:bg-emerald-900 transition-colors shadow-md text-center"
             >
               Become a Member
             </Link>
             <Link
               to="/join"
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-orange-700 hover:bg-orange-50 transition-colors shadow-md"
+              className="rounded-full bg-white px-6 py-3.5 sm:py-3 text-sm font-semibold text-orange-700 hover:bg-orange-50 transition-colors shadow-md text-center"
             >
               Volunteer With Us
             </Link>
             <Link
               to="/contact"
-              className="rounded-full border border-white/60 px-6 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+              className="rounded-full border border-white/60 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors text-center"
             >
               Contact Us
             </Link>

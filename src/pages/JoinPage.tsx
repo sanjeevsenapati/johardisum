@@ -85,11 +85,11 @@ export function JoinPage() {
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Tabs */}
-          <div className="flex gap-3 border-b border-stone-200 pb-4">
+          <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 border-b border-stone-200 pb-4">
             <button
               type="button"
               onClick={() => setActiveTab('apply')}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 sm:py-2.5 text-sm font-semibold transition-colors ${
                 activeTab === 'apply'
                   ? 'bg-emerald-900 text-white'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
@@ -101,7 +101,7 @@ export function JoinPage() {
             <button
               type="button"
               onClick={() => setActiveTab('status')}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+              className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 sm:py-2.5 text-sm font-semibold transition-colors ${
                 activeTab === 'status'
                   ? 'bg-emerald-900 text-white'
                   : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
