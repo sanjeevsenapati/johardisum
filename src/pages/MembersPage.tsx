@@ -3,6 +3,8 @@ import { Search, Filter, Award, Users } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { OrgName } from '../components/OrgName';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
+import { DESIGNATION_OR, INNER_TEXT } from '../data/translationsInner';
 import { Member } from '../types';
 
 const DESIGNATIONS = [
@@ -44,8 +46,13 @@ function AvatarInitials({ member, large = false }: { member: Member; large?: boo
 
 export function MembersPage() {
   const { members } = useStore();
+  const { lang } = useLanguage();
+  const c = INNER_TEXT[lang].members;
   const [search, setSearch] = useState('');
   const [designationFilter, setDesignationFilter] = useState('All');
+
+  const formatDesignation = (d: string) =>
+    lang === 'or' ? DESIGNATION_OR[d] ?? d : d === 'All' ? 'All Designations' : d;
 
   const sortedMembers = useMemo(
     () => [...members].sort((a, b) => a.order - b.order),
@@ -70,15 +77,14 @@ export function MembersPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Executive Committee"
-        title="Our Leadership & Executive Committee"
-        description="Dedicated individuals working together for community development."
-        breadcrumb="Our Members"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        description={c.desc}
+        breadcrumb={c.breadcrumb}
       />
 
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
-          {/* Spotlight: President + Vice-President & Secretary */}
           {showSpotlight && (
             <div className="space-y-8">
               {president && (
@@ -86,7 +92,7 @@ export function MembersPage() {
                   <AvatarInitials member={president} large />
                   <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-xs font-semibold text-amber-300">
                     <Award className="h-3.5 w-3.5" />
-                    <span>{president.designation}</span>
+                    <span>{formatDesignation(president.designation)}</span>
                   </div>
                   <h2 className="mt-3 font-display text-2xl font-bold">{president.name}</h2>
                   <p className="mt-1 text-xs text-emerald-200">
@@ -107,7 +113,7 @@ export function MembersPage() {
                         {leader.name}
                       </h3>
                       <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
-                        {leader.designation}
+                        {formatDesignation(leader.designation)}
                       </p>
                     </div>
                   ) : null
@@ -116,13 +122,12 @@ export function MembersPage() {
             </div>
           )}
 
-          {/* Search & Filter Controls */}
           <div className="rounded-2xl border border-stone-200 bg-stone-50 p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div className="relative flex-1">
               <Search className="h-4 w-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search member by name..."
+                placeholder={c.searchPlaceholder}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full rounded-lg border border-stone-300 bg-white pl-10 pr-4 py-2.5 text-sm focus:border-emerald-700 focus:outline-none"
@@ -139,27 +144,26 @@ export function MembersPage() {
               >
                 {DESIGNATIONS.map((d) => (
                   <option key={d} value={d}>
-                    {d === 'All' ? 'All Designations' : d}
+                    {formatDesignation(d)}
                   </option>
                 ))}
               </select>
             </div>
           </div>
 
-          {/* Complete Executive Committee Grid */}
           <div>
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2">
                 <Users className="h-5 w-5 text-emerald-800" />
                 <h2 className="font-display text-2xl font-bold text-emerald-950">
-                  Executive Committee Directory ({filteredMembers.length})
+                  {c.directoryTitle} ({filteredMembers.length})
                 </h2>
               </div>
             </div>
 
             {filteredMembers.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-stone-300 p-10 text-center text-sm text-stone-500">
-                No members match your current search or designation filter.
+                {c.noMatch}
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -176,7 +180,7 @@ export function MembersPage() {
                       {member.name}
                     </h3>
                     <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
-                      {member.designation}
+                      {formatDesignation(member.designation)}
                     </p>
                     {member.membershipId && (
                       <p className="mt-1 text-[11px] text-stone-500">ID: {member.membershipId}</p>

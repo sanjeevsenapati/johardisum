@@ -2,20 +2,14 @@ import React, { useState } from 'react';
 import { CheckCircle2, Search, UserPlus, Clock, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
+import { INNER_TEXT, STATUS_OR } from '../data/translationsInner';
 import { MembershipApplication } from '../types';
-
-const INTEREST_CATEGORIES = [
-  'Social Welfare',
-  'Sports',
-  'Education',
-  'Community Development',
-  'Cultural Activities',
-  'Rights & Awareness',
-  'Volunteering',
-];
 
 export function JoinPage() {
   const { applications, submitApplication } = useStore();
+  const { lang } = useLanguage();
+  const c = INNER_TEXT[lang].join;
   const [activeTab, setActiveTab] = useState<'apply' | 'status'>('apply');
   const [lookupId, setLookupId] = useState('');
   const [submittedApp, setSubmittedApp] = useState<MembershipApplication | null>(null);
@@ -76,15 +70,14 @@ export function JoinPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Membership & Volunteering"
-        title="Join JOHARDISUM DEVELOPMENT OF ODISHA"
-        description="Submit a membership or volunteer application. Applications are reviewed by the Executive Committee and are never auto-approved."
-        breadcrumb="Join Our Community"
+        eyebrow={c.eyebrow}
+        title={c.title}
+        description={c.desc}
+        breadcrumb={c.breadcrumb}
       />
 
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* Tabs */}
           <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 border-b border-stone-200 pb-4">
             <button
               type="button"
@@ -96,7 +89,7 @@ export function JoinPage() {
               }`}
             >
               <UserPlus className="h-4 w-4" />
-              <span>Membership Application</span>
+              <span>{c.tabApply}</span>
             </button>
             <button
               type="button"
@@ -108,7 +101,7 @@ export function JoinPage() {
               }`}
             >
               <Search className="h-4 w-4" />
-              <span>Check Application Status</span>
+              <span>{c.tabStatus}</span>
             </button>
           </div>
 
@@ -118,15 +111,13 @@ export function JoinPage() {
                 <div className="space-y-4 rounded-xl bg-emerald-50 border border-emerald-200 p-6 text-emerald-950">
                   <div className="flex items-center gap-2 text-emerald-800 font-bold text-lg">
                     <CheckCircle2 className="h-6 w-6" />
-                    <span>Application Submitted — Pending Review</span>
+                    <span>{c.submittedTitle}</span>
                   </div>
                   <p className="text-sm leading-relaxed">
-                    Thank you, <strong>{submittedApp.fullName}</strong>. Your membership application
-                    has been received with status <strong>Pending</strong>. An Executive Committee
-                    administrator will review your application before assigning a Membership ID.
+                    <strong>{submittedApp.fullName}</strong> — {c.submittedDesc}
                   </p>
                   <div className="rounded-lg bg-white border border-emerald-200 p-4 text-sm">
-                    Application Reference ID:{' '}
+                    {c.refLabel}{' '}
                     <strong className="font-mono text-emerald-900">{submittedApp.id}</strong>
                   </div>
                   <button
@@ -134,7 +125,7 @@ export function JoinPage() {
                     onClick={() => setSubmittedApp(null)}
                     className="rounded-lg bg-emerald-900 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
                   >
-                    Submit Another Application
+                    {c.submitAnother}
                   </button>
                 </div>
               ) : (
@@ -142,7 +133,7 @@ export function JoinPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Full Name *
+                        {c.fields.fullName}
                       </label>
                       <input
                         type="text"
@@ -154,7 +145,7 @@ export function JoinPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Father&apos;s / Guardian&apos;s Name (Optional)
+                        {c.fields.guardian}
                       </label>
                       <input
                         type="text"
@@ -168,7 +159,7 @@ export function JoinPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Date of Birth *
+                        {c.fields.dob}
                       </label>
                       <input
                         type="date"
@@ -180,22 +171,22 @@ export function JoinPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Gender (Optional)
+                        {c.fields.gender}
                       </label>
                       <select
                         value={form.gender}
                         onChange={(e) => setForm({ ...form, gender: e.target.value })}
                         className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm"
                       >
-                        <option value="">Prefer not to say</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                        <option value="Other">Other</option>
+                        <option value="">{c.fields.genderNone}</option>
+                        <option value="Male">{c.fields.male}</option>
+                        <option value="Female">{c.fields.female}</option>
+                        <option value="Other">{c.fields.other}</option>
                       </select>
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Occupation *
+                        {c.fields.occupation}
                       </label>
                       <input
                         type="text"
@@ -210,7 +201,7 @@ export function JoinPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Mobile Number *
+                        {c.fields.mobile}
                       </label>
                       <input
                         type="tel"
@@ -222,7 +213,7 @@ export function JoinPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Email *
+                        {c.fields.email}
                       </label>
                       <input
                         type="email"
@@ -236,7 +227,7 @@ export function JoinPage() {
 
                   <div>
                     <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                      Address *
+                      {c.fields.address}
                     </label>
                     <input
                       type="text"
@@ -250,7 +241,7 @@ export function JoinPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        Village *
+                        {c.fields.village}
                       </label>
                       <input
                         type="text"
@@ -262,7 +253,7 @@ export function JoinPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        District *
+                        {c.fields.district}
                       </label>
                       <input
                         type="text"
@@ -274,7 +265,7 @@ export function JoinPage() {
                     </div>
                     <div>
                       <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                        State *
+                        {c.fields.state}
                       </label>
                       <input
                         type="text"
@@ -288,10 +279,10 @@ export function JoinPage() {
 
                   <div>
                     <label className="block text-xs font-semibold uppercase text-stone-600 mb-2">
-                      Areas of Interest * (Select at least one)
+                      {c.fields.interestsLabel}
                     </label>
                     <div className="flex flex-wrap gap-2">
-                      {INTEREST_CATEGORIES.map((interest) => {
+                      {c.interests.map((interest) => {
                         const selected = form.interests.includes(interest);
                         return (
                           <button
@@ -313,7 +304,7 @@ export function JoinPage() {
 
                   <div>
                     <label className="block text-xs font-semibold uppercase text-stone-600 mb-1">
-                      Why do you want to join? *
+                      {c.fields.reason}
                     </label>
                     <textarea
                       rows={3}
@@ -332,11 +323,7 @@ export function JoinPage() {
                       onChange={(e) => setForm({ ...form, consentGiven: e.target.checked })}
                       className="mt-0.5 rounded border-stone-300 text-emerald-800"
                     />
-                    <span>
-                      I consent to JOHARDISUM DEVELOPMENT OF ODISHA collecting and reviewing my
-                      application details for membership consideration. Personal details will not be
-                      publicly exposed without consent.
-                    </span>
+                    <span>{c.fields.consent}</span>
                   </label>
 
                   <button
@@ -344,31 +331,27 @@ export function JoinPage() {
                     disabled={form.interests.length === 0 || !form.consentGiven}
                     className="rounded-lg bg-orange-600 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50 transition-colors"
                   >
-                    Submit Membership Application
+                    {c.fields.submitBtn}
                   </button>
                 </form>
               )}
             </div>
           ) : (
             <div className="rounded-2xl border border-stone-200 bg-stone-50 p-6 sm:p-8 space-y-5">
-              <h2 className="font-display text-2xl font-bold text-stone-900">
-                Check Application Status
-              </h2>
-              <p className="text-sm text-stone-600">
-                Enter your Application Reference ID (e.g., <code className="font-mono">APP-2026-1234</code>) to view your review status.
-              </p>
+              <h2 className="font-display text-2xl font-bold text-stone-900">{c.statusTitle}</h2>
+              <p className="text-sm text-stone-600">{c.statusDesc}</p>
               <div className="flex gap-3">
                 <input
                   type="text"
-                  placeholder="Enter Application ID..."
+                  placeholder={c.statusPlaceholder}
                   value={lookupId}
                   onChange={(e) => setLookupId(e.target.value)}
                   className="flex-1 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm"
                 />
               </div>
 
-              {lookupId.trim() !== '' && (
-                foundApplication ? (
+              {lookupId.trim() !== '' &&
+                (foundApplication ? (
                   <div className="rounded-xl bg-white border border-stone-200 p-5 space-y-2 text-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-stone-900">{foundApplication.fullName}</span>
@@ -386,21 +369,20 @@ export function JoinPage() {
                         ) : (
                           <Clock className="h-3.5 w-3.5" />
                         )}
-                        {foundApplication.status}
+                        {lang === 'or'
+                          ? STATUS_OR[foundApplication.status] ?? foundApplication.status
+                          : foundApplication.status}
                       </span>
                     </div>
                     {foundApplication.assignedMemberId && (
                       <p className="text-emerald-800 font-semibold">
-                        Assigned Membership ID: {foundApplication.assignedMemberId}
+                        {c.assignedId} {foundApplication.assignedMemberId}
                       </p>
                     )}
                   </div>
                 ) : (
-                  <p className="text-sm text-stone-500">
-                    No application found with that ID in this browser&apos;s records.
-                  </p>
-                )
-              )}
+                  <p className="text-sm text-stone-500">{c.notFound}</p>
+                ))}
             </div>
           )}
         </div>

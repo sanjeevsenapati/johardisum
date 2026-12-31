@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { INNER_TEXT } from '../data/translationsInner';
 
 interface PageHeaderProps {
   eyebrow: string;
@@ -9,6 +11,8 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ eyebrow, title, description, breadcrumb }: PageHeaderProps) {
+  const { lang } = useLanguage();
+  const homeLabel = INNER_TEXT[lang].breadcrumbHome;
   return (
     <section className="relative overflow-hidden bg-emerald-950 text-white py-10 sm:py-16 lg:py-20">
       <div
@@ -21,7 +25,7 @@ export function PageHeader({ eyebrow, title, description, breadcrumb }: PageHead
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs font-medium text-emerald-200">
           <Link to="/" className="hover:text-white transition-colors">
-            Home
+            {homeLabel}
           </Link>
           <ChevronRight className="h-3.5 w-3.5 text-emerald-400" />
           <span className="text-amber-300">{breadcrumb}</span>

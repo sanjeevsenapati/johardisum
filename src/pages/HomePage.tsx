@@ -20,6 +20,13 @@ import { AnnouncementSection } from '../components/AnnouncementSection';
 import { OrgName } from '../components/OrgName';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
+import {
+  ACTIVITY_OR_BY_ID,
+  CATEGORY_OR,
+  DESIGNATION_OR,
+  EVENT_OR_BY_ID,
+  STATUS_OR,
+} from '../data/translationsInner';
 
 const FOCUS_AREAS = [
   {
@@ -312,56 +319,61 @@ export function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
-                Recent Activities
+                {t.home.recentEyebrow}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold text-emerald-950">
-                Community Initiatives &amp; Programmes
+                {t.home.recentHeading}
               </h2>
               <p className="mt-2 text-sm text-stone-600">
-                Sample demonstration entries are clearly labeled below until actual activity records
-                are published.
+                {t.home.recentDesc}
               </p>
             </div>
             <Link
               to="/activities"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-900 hover:text-orange-600 transition-colors shrink-0"
             >
-              <span>View All Activities</span>
+              <span>{t.home.viewAllActivities}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {activities.slice(0, 6).map((act) => (
-              <article
-                key={act.id}
-                className="rounded-2xl border border-stone-200 bg-stone-50 p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900">
-                      {act.category}
-                    </span>
-                    {act.isDemoContent && (
-                      <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-900">
-                        Demo Sample
+            {activities.slice(0, 6).map((act) => {
+              const orAct = lang === 'or' ? ACTIVITY_OR_BY_ID[act.id] : undefined;
+              const catLabel = lang === 'or' ? CATEGORY_OR[act.category] ?? act.category : act.category;
+              return (
+                <article
+                  key={act.id}
+                  className="rounded-2xl border border-stone-200 bg-stone-50 p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-900">
+                        {catLabel}
                       </span>
-                    )}
+                      {act.isDemoContent && (
+                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-900">
+                          {t.home.demoSample}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-stone-900 mb-2">
+                      {orAct?.title ?? act.title}
+                    </h3>
+                    <p className="text-sm text-stone-600 leading-relaxed">
+                      {orAct?.summary ?? act.summary}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-stone-900 mb-2">
-                    {act.title}
-                  </h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">{act.summary}</p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-stone-200 text-xs text-stone-500 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-orange-600" />
-                    {act.location}
-                  </span>
-                  <span>{act.dateLabel}</span>
-                </div>
-              </article>
-            ))}
+                  <div className="mt-5 pt-4 border-t border-stone-200 text-xs text-stone-500 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1">
+                      <MapPin className="h-3.5 w-3.5 text-orange-600" />
+                      {orAct?.location ?? act.location}
+                    </span>
+                    <span>{orAct?.dateLabel ?? act.dateLabel}</span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -437,7 +449,9 @@ export function HomePage() {
                   </div>
                   <h3 className="font-display text-lg font-bold text-stone-900">{leader.name}</h3>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
-                    {leader.designation}
+                    {lang === 'or'
+                      ? DESIGNATION_OR[leader.designation] ?? leader.designation
+                      : leader.designation}
                   </p>
                 </div>
               ) : null
@@ -462,55 +476,61 @@ export function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
-                Latest News &amp; Events
+                {t.home.newsEyebrow}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold text-emerald-950">
-                Announcements &amp; Upcoming Programmes
+                {t.home.newsHeading}
               </h2>
             </div>
             <Link
               to="/news-events"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-900 hover:text-orange-600 transition-colors"
             >
-              <span>All News &amp; Events</span>
+              <span>{t.home.allNewsEvents}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {events.slice(0, 3).map((evt) => (
-              <div
-                key={evt.id}
-                className="rounded-2xl border border-stone-200 bg-stone-50 p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-800">
-                      {evt.status}
-                    </span>
-                    {evt.isDemoContent && (
-                      <span className="text-[11px] font-medium text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                        Demo Sample
+            {events.slice(0, 3).map((evt) => {
+              const orEvt = lang === 'or' ? EVENT_OR_BY_ID[evt.id] : undefined;
+              const statusLabel = lang === 'or' ? STATUS_OR[evt.status] ?? evt.status : evt.status;
+              return (
+                <div
+                  key={evt.id}
+                  className="rounded-2xl border border-stone-200 bg-stone-50 p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-800">
+                        {statusLabel}
                       </span>
-                    )}
+                      {evt.isDemoContent && (
+                        <span className="text-[11px] font-medium text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                          {t.home.demoSample}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-stone-900 mb-2">
+                      {orEvt?.title ?? evt.title}
+                    </h3>
+                    <p className="text-sm text-stone-600 leading-relaxed">
+                      {orEvt?.description ?? evt.description}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-stone-900 mb-2">
-                    {evt.title}
-                  </h3>
-                  <p className="text-sm text-stone-600 leading-relaxed">{evt.description}</p>
+                  <div className="mt-5 pt-4 border-t border-stone-200 space-y-1 text-xs text-stone-500">
+                    <div className="flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-emerald-700" />
+                      <span>{orEvt?.date ?? evt.date}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-orange-600" />
+                      <span>{orEvt?.location ?? evt.location}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-5 pt-4 border-t border-stone-200 space-y-1 text-xs text-stone-500">
-                  <div className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-emerald-700" />
-                    <span>{evt.date}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="h-3.5 w-3.5 text-orange-600" />
-                    <span>{evt.location}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -521,10 +541,10 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5 space-y-5">
               <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
-                Contact Us
+                {t.home.contactEyebrow}
               </span>
               <h2 className="font-display text-3xl font-bold text-emerald-950">
-                Reach Our Office in Gobarghati
+                {t.home.contactHeading}
               </h2>
               <div className="rounded-2xl bg-white border border-stone-200 p-6 space-y-3 text-sm text-stone-700">
                 <p className="font-bold text-emerald-950">
@@ -551,10 +571,10 @@ export function HomePage() {
             <div className="lg:col-span-7">
               <div className="rounded-2xl bg-white border border-stone-200 p-6 sm:p-8 shadow-xs">
                 <h3 className="font-display text-2xl font-bold text-stone-900 mb-2">
-                  Send an Enquiry
+                  {t.home.sendEnquiry}
                 </h3>
                 <p className="text-sm text-stone-600 mb-6">
-                  Have a question, community proposal, or welfare request? Write to us directly.
+                  {t.home.enquiryDesc}
                 </p>
 
                 {enquirySent && (
@@ -613,7 +633,7 @@ export function HomePage() {
                     className="inline-flex items-center gap-2 rounded-lg bg-emerald-900 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-800 transition-colors"
                   >
                     <Send className="h-4 w-4" />
-                    <span>Submit Enquiry</span>
+                    <span>{t.home.submitEnquiry}</span>
                   </button>
                 </form>
               </div>
