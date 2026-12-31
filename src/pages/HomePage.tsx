@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { AnnouncementSection } from '../components/AnnouncementSection';
+import { useLanguage } from '../context/LanguageContext';
+import { TRANSLATIONS } from '../data/translations';
 
 const FOCUS_AREAS = [
   {
@@ -87,19 +89,10 @@ const FOCUS_AREAS = [
   },
 ];
 
-const COMMITMENT_VALUES = [
-  'Equality',
-  'Unity',
-  'Integrity',
-  'Transparency',
-  'Social Responsibility',
-  'Justice',
-  'Respect',
-  'Empowerment',
-];
-
 export function HomePage() {
   const { settings, members, activities, events, submitEnquiry } = useStore();
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
   const [contactForm, setContactForm] = useState({
     fullName: '',
     email: '',
@@ -137,31 +130,31 @@ export function HomePage() {
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-emerald-900/90 border border-emerald-700/80 px-3.5 py-1.5 text-xs font-semibold text-amber-300">
                 <Sparkles className="h-3.5 w-3.5 text-orange-400" />
-                <span>Gobarghati • Danagadi • Jajpur • Odisha</span>
+                <span>{t.hero.badge}</span>
               </div>
               <h1 className="font-display text-2xl sm:text-5xl lg:text-[52px] font-bold leading-tight tracking-tight text-white">
-                {settings.heroHeading}
+                {t.hero.heading}
               </h1>
               <p className="text-sm sm:text-lg text-emerald-100/90 max-w-2xl leading-relaxed">
-                {settings.heroSubheading}
+                {t.hero.subheading}
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
                 <Link
                   to="/mission"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white shadow-lg hover:bg-orange-700 transition-colors"
                 >
-                  <span>Explore Our Mission</span>
+                  <span>{t.hero.exploreMission}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/join"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 border border-white/25 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
                 >
-                  <span>Become a Member</span>
+                  <span>{t.hero.becomeMember}</span>
                 </Link>
               </div>
               <p className="text-xs text-emerald-200/80 pt-2 tracking-wide">
-                SOCIAL DEVELOPMENT • SPORTS • EDUCATION • CULTURE • HUMAN RIGHTS • SOCIAL JUSTICE
+                {t.hero.pillarsLine}
               </p>
             </div>
 
@@ -174,7 +167,7 @@ export function HomePage() {
                 />
                 <div className="mt-3 rounded-xl bg-emerald-950/90 border border-emerald-800 px-4 py-3 text-xs text-emerald-100">
                   <p className="font-semibold text-amber-300">
-                    “Our Strength is Unity. Our Purpose is Development. Our Commitment is to Society.”
+                    {t.hero.quote}
                   </p>
                 </div>
               </div>
@@ -192,29 +185,22 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
-                Who We Are
+                {t.home.whoWeAreEyebrow}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-emerald-950">
-                Building an Empowered, Educated &amp; Self-Reliant Community
+                {t.home.whoWeAreHeading}
               </h2>
               <div className="space-y-4 text-stone-700 leading-relaxed">
-                <p>{settings.aboutIntro}</p>
-                <p>
-                  Our organisation works towards strengthening communities, supporting individuals in
-                  need, encouraging sports and cultural activities, promoting education and standing
-                  for the rights, dignity and justice of every individual.
-                </p>
-                <p>
-                  Through collective participation and responsible social initiatives, we aim to
-                  contribute towards a progressive, inclusive and empowered Odisha.
-                </p>
+                <p>{t.home.whoWeAreP1}</p>
+                <p>{t.home.whoWeAreP2}</p>
+                <p>{t.home.whoWeAreP3}</p>
               </div>
               <div className="pt-2">
                 <Link
                   to="/about"
                   className="inline-flex items-center gap-2 rounded-lg bg-emerald-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 transition-colors"
                 >
-                  <span>Read More</span>
+                  <span>{t.home.readMore}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -226,23 +212,22 @@ export function HomePage() {
                   <ShieldCheck className="h-7 w-7 text-emerald-800 shrink-0" />
                   <div>
                     <h3 className="font-display text-lg font-bold text-stone-900">
-                      Core Vision
+                      {t.home.coreVision}
                     </h3>
-                    <p className="text-xs text-stone-500">JOHARDISUM DEVELOPMENT OF ODISHA</p>
+                    <p className="text-xs text-stone-500">{t.orgName}</p>
                   </div>
                 </div>
                 <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-                  To build an empowered, educated, united and self-reliant society where every
-                  individual has equal opportunities, dignity, justice and access to development.
+                  {t.home.coreVisionText}
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-2 border-t border-stone-200 text-xs">
                   <div className="rounded-lg bg-white p-3 border border-stone-200">
                     <div className="font-bold text-emerald-900 text-lg">20</div>
-                    <div className="text-stone-600">Executive Committee Members</div>
+                    <div className="text-stone-600">{t.home.execMembersCountLabel}</div>
                   </div>
                   <div className="rounded-lg bg-white p-3 border border-stone-200">
                     <div className="font-bold text-orange-600 text-lg">6</div>
-                    <div className="text-stone-600">Core Development Pillars</div>
+                    <div className="text-stone-600">{t.home.corePillarsCountLabel}</div>
                   </div>
                 </div>
               </div>
@@ -256,20 +241,20 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
-              Our Core Focus Areas
+              {t.home.focusEyebrow}
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-emerald-950">
-              Pillars of Community Transformation
+              {t.home.focusHeading}
             </h2>
             <p className="mt-3 text-stone-600">
-              Six interconnected areas guiding our grassroots initiatives across Gobarghati,
-              Danagadi, Jajpur, and Odisha.
+              {t.home.focusDesc}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FOCUS_AREAS.map((area) => {
+            {FOCUS_AREAS.map((area, idx) => {
               const Icon = area.icon;
+              const translatedArea = t.focusAreas[idx] ?? area;
               return (
                 <div
                   key={area.title}
@@ -279,10 +264,10 @@ export function HomePage() {
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="font-display text-xl font-bold text-stone-900 mb-3">
-                    {area.title}
+                    {translatedArea.title}
                   </h3>
                   <ul className="space-y-2 text-sm text-stone-600 flex-1">
-                    {area.items.map((item) => (
+                    {translatedArea.items.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <CheckCircle2 className="h-4 w-4 text-emerald-700 mt-0.5 shrink-0" />
                         <span>{item}</span>
@@ -300,13 +285,13 @@ export function HomePage() {
       <section className="py-16 sm:py-20 bg-emerald-950 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
-            Our Values
+            {t.home.valuesEyebrow}
           </span>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-white max-w-3xl mx-auto">
-            Our Commitment is to People, Progress and Justice.
+            {t.home.valuesHeading}
           </h2>
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {COMMITMENT_VALUES.map((val) => (
+            {t.home.values.map((val) => (
               <div
                 key={val}
                 className="rounded-xl bg-emerald-900/70 border border-emerald-700/70 px-4 py-5 text-sm sm:text-base font-semibold text-amber-100 hover:border-orange-400 transition-colors"
@@ -382,31 +367,29 @@ export function HomePage() {
       <section className="py-16 bg-gradient-to-r from-orange-600 to-amber-600 text-white">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <h2 className="font-display text-3xl sm:text-4xl font-bold">
-            Be a Part of the Change
+            {t.home.joinHeading}
           </h2>
           <p className="text-base sm:text-lg text-orange-50 max-w-2xl mx-auto leading-relaxed">
-            Positive social transformation requires collective participation. Join hands with
-            JOHARDISUM DEVELOPMENT OF ODISHA and contribute your time, skills and ideas towards
-            building a stronger society.
+            {t.home.joinText}
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2">
             <Link
               to="/join"
               className="rounded-full bg-emerald-950 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white hover:bg-emerald-900 transition-colors shadow-md text-center"
             >
-              Become a Member
+              {t.hero.becomeMember}
             </Link>
             <Link
               to="/join"
               className="rounded-full bg-white px-6 py-3.5 sm:py-3 text-sm font-semibold text-orange-700 hover:bg-orange-50 transition-colors shadow-md text-center"
             >
-              Volunteer With Us
+              {t.home.volunteerWithUs}
             </Link>
             <Link
               to="/contact"
               className="rounded-full border border-white/60 px-6 py-3.5 sm:py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors text-center"
             >
-              Contact Us
+              {t.nav.contact}
             </Link>
           </div>
         </div>
@@ -417,13 +400,13 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-orange-600">
-              Leadership Preview
+              {t.home.leadershipEyebrow}
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold text-emerald-950">
-              Our Executive Leadership
+              {t.home.leadershipHeading}
             </h2>
             <p className="mt-2 text-stone-600 text-sm">
-              Dedicated individuals working together for community development.
+              {t.home.leadershipSub}
             </p>
           </div>
 
@@ -463,7 +446,7 @@ export function HomePage() {
               to="/members"
               className="inline-flex items-center gap-2 rounded-lg bg-emerald-900 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-800 transition-colors"
             >
-              <span>View All 20 Executive Members</span>
+              <span>{t.home.viewAllMembers}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

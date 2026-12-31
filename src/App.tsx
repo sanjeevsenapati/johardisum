@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -17,29 +18,31 @@ import { NotFoundPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 
 export function App() {
   return (
-    <StoreProvider>
-      <HashRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/mission" element={<MissionPage />} />
-            <Route path="/activities" element={<ActivitiesPage />} />
-            <Route path="/sports-culture" element={<SportsCulturePage />} />
-            <Route path="/social-welfare" element={<SocialWelfarePage />} />
-            <Route path="/rights-justice" element={<RightsJusticePage />} />
-            <Route path="/members" element={<MembersPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/news-events" element={<NewsEventsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/join" element={<JoinPage />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="/terms" element={<TermsPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Layout>
-      </HashRouter>
-    </StoreProvider>
+    <LanguageProvider>
+      <StoreProvider>
+        <HashRouter>
+          <Layout>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/mission" element={<MissionPage />} />
+              <Route path="/activities" element={<ActivitiesPage />} />
+              <Route path="/sports-culture" element={<SportsCulturePage />} />
+              <Route path="/social-welfare" element={<SocialWelfarePage />} />
+              <Route path="/rights-justice" element={<RightsJusticePage />} />
+              <Route path="/members" element={<MembersPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/news-events" element={<NewsEventsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/join" element={<JoinPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Layout>
+        </HashRouter>
+      </StoreProvider>
+    </LanguageProvider>
   );
 }
 

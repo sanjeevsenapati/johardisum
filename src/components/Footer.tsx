@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
+import { TRANSLATIONS } from '../data/translations';
 
 function FacebookIcon() {
   return (
@@ -29,18 +31,20 @@ function YoutubeIcon() {
   );
 }
 
-const QUICK_LINKS = [
-  { label: 'About Us', to: '/about' },
-  { label: 'Our Activities', to: '/activities' },
-  { label: 'Sports & Culture', to: '/sports-culture' },
-  { label: 'Our Members', to: '/members' },
-  { label: 'Gallery', to: '/gallery' },
-  { label: 'Contact Us', to: '/contact' },
-];
-
 export function Footer() {
   const { settings } = useStore();
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
   const currentYear = new Date().getFullYear();
+
+  const quickLinks = [
+    { label: t.nav.aboutUs, to: '/about' },
+    { label: t.nav.activities, to: '/activities' },
+    { label: t.nav.sportsCulture, to: '/sports-culture' },
+    { label: t.nav.members, to: '/members' },
+    { label: t.nav.gallery, to: '/gallery' },
+    { label: t.nav.contact, to: '/contact' },
+  ];
 
   return (
     <footer className="bg-stone-900 text-stone-300 border-t border-stone-800">
@@ -52,15 +56,15 @@ export function Footer() {
               <BrandLogo size={44} />
               <div>
                 <h2 className="font-display text-lg font-bold text-white">
-                  {settings.organisationName}
+                  {t.orgName}
                 </h2>
                 <p className="text-xs text-amber-400 font-medium">
-                  Society cum Club • Jajpur, Odisha
+                  {t.orgShortLocation}
                 </p>
               </div>
             </div>
             <p className="text-sm text-stone-300 max-w-md leading-relaxed italic">
-              “{settings.tagline}”
+              “{t.tagline}”
             </p>
             <p className="text-xs text-stone-400 max-w-md leading-relaxed">
               SOCIAL DEVELOPMENT | SPORTS | EDUCATION | CULTURE | HUMAN RIGHTS | SOCIAL JUSTICE |
@@ -150,10 +154,10 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Quick Links
+              {t.footer.quickLinks}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {QUICK_LINKS.map((link) => (
+              {quickLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
@@ -168,7 +172,7 @@ export function Footer() {
                   to="/join"
                   className="text-orange-400 font-medium hover:text-orange-300 transition-colors"
                 >
-                  Become a Member
+                  {t.hero.becomeMember}
                 </Link>
               </li>
             </ul>
@@ -177,7 +181,7 @@ export function Footer() {
           {/* Official Address */}
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Official Address
+              {t.footer.officialAddress}
             </h3>
             <div className="space-y-3 text-sm text-stone-300">
               <div className="flex items-start gap-2.5">
@@ -192,11 +196,11 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5 text-xs text-stone-400">
                 <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>{settings.email || 'Official email to be updated'}</span>
+                <span>{settings.email || t.footer.emailPending}</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-stone-400">
                 <Phone className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>{settings.phone || 'Official phone to be updated'}</span>
+                <span>{settings.phone || t.footer.phonePending}</span>
               </div>
             </div>
           </div>
@@ -204,14 +208,14 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
           <p>
-            © {currentYear} {settings.organisationName}. All rights reserved.
+            © {currentYear} {t.orgName}. {t.footer.rightsReserved}
           </p>
           <div className="flex items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
+              {t.footer.privacyPolicy}
             </Link>
             <Link to="/terms" className="hover:text-white transition-colors">
-              Terms &amp; Conditions
+              {t.footer.terms}
             </Link>
           </div>
         </div>

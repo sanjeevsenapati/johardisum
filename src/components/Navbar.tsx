@@ -14,7 +14,8 @@ import {
   Scale,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { useStore } from '../context/StoreContext';
+import { useLanguage } from '../context/LanguageContext';
+import { TRANSLATIONS } from '../data/translations';
 
 interface DropdownItem {
   label: string;
@@ -71,35 +72,84 @@ const PROGRAM_ITEMS: DropdownItem[] = [
   },
 ];
 
-const ALL_MOBILE_GROUPS = [
-  {
-    heading: 'Main',
-    items: [{ label: 'Home', to: '/' }],
-  },
-  {
-    heading: 'Organisation',
-    items: ABOUT_ITEMS.map(({ label, to }) => ({ label, to })),
-  },
-  {
-    heading: 'Focus & Programmes',
-    items: PROGRAM_ITEMS.map(({ label, to }) => ({ label, to })),
-  },
-  {
-    heading: 'Updates & Connect',
-    items: [
-      { label: 'Gallery', to: '/gallery' },
-      { label: 'News & Events', to: '/news-events' },
-      { label: 'Contact Us', to: '/contact' },
-    ],
-  },
-];
-
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<'about' | 'programs' | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
-  const { settings } = useStore();
+  const { lang, setLang } = useLanguage();
+  const t = TRANSLATIONS[lang];
+
+  const aboutItems: DropdownItem[] = [
+    {
+      label: t.nav.aboutUs,
+      to: '/about',
+      desc: lang === 'or' ? 'ଆମର ପରିଚୟ ଓ ସଂଗଠନ ବିବରଣୀ' : 'Our story, purpose, and organisation profile',
+      icon: Info,
+    },
+    {
+      label: t.nav.mission,
+      to: '/mission',
+      desc: lang === 'or' ? 'ମୂଳ ଦୃଷ୍ଟିଭଙ୍ଗୀ ଓ ୧୨ଟି ଲକ୍ଷ୍ୟ' : 'Core vision and twelve mission commitments',
+      icon: Target,
+    },
+    {
+      label: t.nav.members,
+      to: '/members',
+      desc: lang === 'or' ? 'କାର୍ଯ୍ୟକାରୀ କମିଟି ଓ ନେତୃତ୍ୱ ତାଲିକା' : 'Executive committee & leadership directory',
+      icon: Users,
+    },
+  ];
+
+  const programItems: DropdownItem[] = [
+    {
+      label: t.nav.activities,
+      to: '/activities',
+      desc: lang === 'or' ? 'ସାମାଜିକ ବିକାଶ, ଶିକ୍ଷା ଓ ସଚେତନତା' : 'Community development, education & outreach',
+      icon: Layers,
+    },
+    {
+      label: t.nav.sportsCulture,
+      to: '/sports-culture',
+      desc: lang === 'or' ? 'ଫୁଟବଲ୍, କ୍ରିକେଟ୍ ଓ ଓଡ଼ିଆ ସଂସ୍କୃତି' : 'Football, cricket, youth sports & Odisha heritage',
+      icon: Trophy,
+    },
+    {
+      label: t.nav.socialWelfare,
+      to: '/social-welfare',
+      desc: lang === 'or' ? 'ସ୍ୱାସ୍ଥ୍ୟ ଶିବିର, ରକ୍ତଦାନ ଓ ପରିବାର ସହାୟତା' : 'Health camps, blood donation & family support',
+      icon: HeartHandshake,
+    },
+    {
+      label: t.nav.rightsJustice,
+      to: '/rights-justice',
+      desc: lang === 'or' ? 'ସାମ୍ବିଧାନିକ ଅଧିକାର ସଚେତନତା ଓ ମାର୍ଗଦର୍ଶନ' : 'Constitutional rights awareness & guidance',
+      icon: Scale,
+    },
+  ];
+
+  const mobileGroups = [
+    {
+      heading: t.nav.groups.main,
+      items: [{ label: t.nav.home, to: '/' }],
+    },
+    {
+      heading: t.nav.groups.organisation,
+      items: aboutItems.map(({ label, to }) => ({ label, to })),
+    },
+    {
+      heading: t.nav.groups.programmes,
+      items: programItems.map(({ label, to }) => ({ label, to })),
+    },
+    {
+      heading: t.nav.groups.connect,
+      items: [
+        { label: t.nav.gallery, to: '/gallery' },
+        { label: t.nav.newsEvents, to: '/news-events' },
+        { label: t.nav.contact, to: '/contact' },
+      ],
+    },
+  ];
 
   useEffect(() => {
     setOpenMenu(null);
@@ -139,10 +189,10 @@ export function Navbar() {
             <BrandLogo size={38} className="shrink-0 sm:w-[42px] sm:h-[42px] transition-transform group-hover:scale-105" />
             <div className="min-w-0">
               <div className="font-display text-xs sm:text-base font-bold tracking-tight text-emerald-950 truncate">
-                {settings.organisationName}
+                {t.orgName}
               </div>
               <div className="text-[10px] sm:text-[11px] font-medium text-stone-500 truncate">
-                Gobarghati, Jajpur, Odisha
+                {t.orgShortLocation}
               </div>
             </div>
           </Link>
@@ -163,7 +213,7 @@ export function Navbar() {
                 }`
               }
             >
-              Home
+              {t.nav.home}
             </NavLink>
 
             {/* About Dropdown */}
@@ -182,7 +232,7 @@ export function Navbar() {
                     : 'text-stone-700 hover:bg-emerald-50 hover:text-emerald-900'
                 }`}
               >
-                <span>About</span>
+                <span>{t.nav.about}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-150 ${
                     openMenu === 'about' ? 'rotate-180' : ''
@@ -193,7 +243,7 @@ export function Navbar() {
               {openMenu === 'about' && (
                 <div className="absolute left-0 top-full pt-1.5 w-72">
                   <div className="rounded-xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
-                    {ABOUT_ITEMS.map((item) => {
+                    {aboutItems.map((item) => {
                       const Icon = item.icon;
                       return (
                         <NavLink
@@ -238,7 +288,7 @@ export function Navbar() {
                     : 'text-stone-700 hover:bg-emerald-50 hover:text-emerald-900'
                 }`}
               >
-                <span>Programmes</span>
+                <span>{t.nav.programmes}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-150 ${
                     openMenu === 'programs' ? 'rotate-180' : ''
@@ -249,7 +299,7 @@ export function Navbar() {
               {openMenu === 'programs' && (
                 <div className="absolute left-0 top-full pt-1.5 w-80">
                   <div className="rounded-xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
-                    {PROGRAM_ITEMS.map((item) => {
+                    {programItems.map((item) => {
                       const Icon = item.icon;
                       return (
                         <NavLink
@@ -288,7 +338,7 @@ export function Navbar() {
                 }`
               }
             >
-              Gallery
+              {t.nav.gallery}
             </NavLink>
 
             <NavLink
@@ -301,7 +351,7 @@ export function Navbar() {
                 }`
               }
             >
-              News &amp; Events
+              {t.nav.newsEvents}
             </NavLink>
 
             <NavLink
@@ -314,18 +364,43 @@ export function Navbar() {
                 }`
               }
             >
-              Contact Us
+              {t.nav.contact}
             </NavLink>
           </nav>
 
-          {/* CTA & Mobile Toggle */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* Language Switch, CTA & Mobile Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div
+              role="group"
+              aria-label="Language switcher"
+              className="inline-flex items-center rounded-full border border-stone-300 bg-stone-100 p-0.5 text-xs font-semibold"
+            >
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`rounded-full px-2.5 py-1 transition-colors ${
+                  lang === 'en' ? 'bg-emerald-900 text-white' : 'text-stone-700 hover:text-stone-900'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('or')}
+                className={`rounded-full px-2.5 py-1 font-odia transition-colors ${
+                  lang === 'or' ? 'bg-emerald-900 text-white' : 'text-stone-700 hover:text-stone-900'
+                }`}
+              >
+                ଓଡ଼ିଆ
+              </button>
+            </div>
+
             <Link
               to="/join"
               className="hidden sm:inline-flex items-center gap-2 rounded-full bg-orange-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-orange-700 transition-colors whitespace-nowrap"
             >
               <UserPlus className="h-4 w-4" />
-              <span>Join Our Community</span>
+              <span>{t.nav.join}</span>
             </Link>
 
             <button
@@ -345,7 +420,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="lg:hidden border-t border-stone-200 bg-white max-h-[80vh] overflow-y-auto">
           <nav aria-label="Mobile Navigation" className="px-4 py-4 space-y-5">
-            {ALL_MOBILE_GROUPS.map((group) => (
+            {mobileGroups.map((group) => (
               <div key={group.heading} className="space-y-1">
                 <p className="px-3 text-[11px] font-bold uppercase tracking-wider text-stone-400">
                   {group.heading}
@@ -377,7 +452,7 @@ export function Navbar() {
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 transition-colors"
               >
                 <UserPlus className="h-4 w-4" />
-                <span>Join Our Community</span>
+                <span>{t.nav.join}</span>
               </Link>
             </div>
           </nav>

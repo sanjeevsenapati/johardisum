@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Megaphone } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { TRANSLATIONS } from '../data/translations';
 
 function renderInline(text: string): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g);
@@ -97,11 +99,22 @@ function renderMarkdown(md: string): React.ReactNode[] {
 
 export function AnnouncementSection() {
   const [markdown, setMarkdown] = useState<string>('');
+  const { lang } = useLanguage();
+  const t = TRANSLATIONS[lang];
 
   useEffect(() => {
     let active = true;
-    fetch('./notice.md')
+    const primaryUrl = lang === 'or' ? './notice.or.md' : './notice.md';
+    fetch(primaryUrl)
       .then((res) => (res.ok ? res.text() : ''))
+      .then((text) => {
+        const trimmed = text.trim();
+        if (trimmed) return trimmed;
+        if (lang === 'or') {
+          return fetch('./notice.md').then((r) => (r.ok ? r.text() : ''));
+        }
+        return '';
+      })
       .then((text) => {
         if (active) setMarkdown(text.trim());
       })
@@ -111,7 +124,7 @@ export function AnnouncementSection() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [lang]);
 
   if (!markdown) return null;
 
@@ -128,7 +141,7 @@ export function AnnouncementSection() {
             </div>
             <div className="space-y-3 min-w-0 flex-1">
               <div className="inline-flex items-center rounded-full bg-amber-100 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
-                Public Notice
+                {t.publicNoticeBadge}
               </div>
               <div className="space-y-2.5">{renderMarkdown(markdown)}</div>
             </div>
