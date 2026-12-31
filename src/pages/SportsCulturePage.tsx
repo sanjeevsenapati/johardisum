@@ -100,7 +100,7 @@ export function SportsCulturePage() {
                 </div>
               ) : (
                 <p className="text-sm text-stone-600">
-                  Tournament schedules will be published here via the Admin CMS.
+                  Tournament schedules will be published here once finalised.
                 </p>
               )}
             </div>
@@ -119,8 +119,7 @@ export function SportsCulturePage() {
               </p>
               <div className="rounded-xl bg-white border border-dashed border-stone-300 p-5 text-center text-xs text-stone-500">
                 <Users className="h-6 w-6 mx-auto mb-2 text-emerald-700" />
-                Team registration &amp; winner honours can be updated by the organisation
-                administrator.
+                Team registration &amp; winner honours will be updated here after each tournament.
               </div>
             </div>
           </div>
@@ -166,7 +165,7 @@ export function SportsCulturePage() {
                   <div className="p-4">
                     <h3 className="font-display font-bold text-stone-900">{sport}</h3>
                     <p className="text-xs text-stone-500 mt-1">
-                      Placeholder slot — upload real event photos in Admin CMS.
+                      Placeholder slot — official event photographs will be added here.
                     </p>
                   </div>
                 </div>

@@ -48,7 +48,7 @@ export function GalleryPage() {
       <PageHeader
         eyebrow="Gallery"
         title="Moments of Unity, Action & Community Pride"
-        description="Browse photographs and videos across our six focus categories. Temporary placeholder visuals are labeled until official media is uploaded via the Admin Dashboard."
+        description="Browse photographs and videos across our six focus categories. Temporary placeholder visuals are labeled until official media is published."
         breadcrumb="Gallery"
       />
 
@@ -166,7 +166,7 @@ export function GalleryPage() {
                         />
                         <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
                           <span className="rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-stone-900">
-                            Video Slot (Add Embed URL in Admin CMS)
+                            Video Slot (Official Video Link Pending)
                           </span>
                         </div>
                       </div>

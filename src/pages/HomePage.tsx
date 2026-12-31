@@ -324,7 +324,7 @@ export function HomePage() {
               </h2>
               <p className="mt-2 text-sm text-stone-600">
                 Sample demonstration entries are clearly labeled below until actual activity records
-                are published via the Admin CMS.
+                are published.
               </p>
             </div>
             <Link

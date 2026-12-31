@@ -192,11 +192,11 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5 text-xs text-stone-400">
                 <Mail className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>{settings.email || 'Email configurable in Admin Settings'}</span>
+                <span>{settings.email || 'Official email to be updated'}</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs text-stone-400">
                 <Phone className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span>{settings.phone || 'Phone configurable in Admin Settings'}</span>
+                <span>{settings.phone || 'Official phone to be updated'}</span>
               </div>
             </div>
           </div>
@@ -212,9 +212,6 @@ export function Footer() {
             </Link>
             <Link to="/terms" className="hover:text-white transition-colors">
               Terms &amp; Conditions
-            </Link>
-            <Link to="/admin" className="hover:text-amber-300 transition-colors">
-              Admin Dashboard
             </Link>
           </div>
         </div>

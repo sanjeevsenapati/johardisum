@@ -10,8 +10,6 @@ Built with **React, TypeScript, Vite, Tailwind CSS, and Lucide Icons**, configur
 - **Verified Executive Committee Directory**: All 20 executive committee members with exact names and designations, spotlight cards for President, Vice-President & Secretary, plus search and designation filter.
 - **Membership & Volunteer Registration**: Full application form with interest categories, consent checkbox, reference ID generation, and application status lookup (applications are never auto-approved).
 - **Interactive Gallery & Lightbox**: 6 focus categories, photo lightbox modal, and video gallery slots.
-- **Admin CMS (`/admin`)**: Browser-local (`localStorage`) demonstration CMS to test member management, CSV export, application approval/rejection, events, activities, gallery items, and contact/social settings.
-  - Local demo credentials: `admin` / `johardisum-demo`
 
 ## Local Development
 

@@ -25,7 +25,7 @@ export function NewsEventsPage() {
       <PageHeader
         eyebrow="News & Events"
         title="Announcements, Community Meetings & Upcoming Programmes"
-        description="Stay informed about sports tournaments, social welfare drives, and community gatherings. Items marked Demo Sample are placeholders until updated via Admin CMS."
+        description="Stay informed about sports tournaments, social welfare drives, and community gatherings. Items marked Demo Sample are placeholders until official updates are published."
         breadcrumb="News & Events"
       />
 

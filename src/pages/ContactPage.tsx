@@ -62,7 +62,7 @@ export function ContactPage() {
                   <span>
                     {settings.email || (
                       <em className="text-stone-500">
-                        Email not yet configured (update in Admin CMS)
+                        Official email to be updated
                       </em>
                     )}
                   </span>
@@ -73,7 +73,7 @@ export function ContactPage() {
                   <span>
                     {settings.phone || (
                       <em className="text-stone-500">
-                        Phone not yet configured (update in Admin CMS)
+                        Official phone number to be updated
                       </em>
                     )}
                   </span>
@@ -92,7 +92,7 @@ export function ContactPage() {
                 ) : (
                   <div className="rounded-xl border border-dashed border-stone-300 p-3 text-xs text-stone-500 flex items-center gap-2">
                     <MessageCircle className="h-4 w-4 shrink-0" />
-                    <span>WhatsApp contact button activates once configured in Admin Settings.</span>
+                    <span>WhatsApp contact will be enabled once the official number is published.</span>
                   </div>
                 )}
               </div>

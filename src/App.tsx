@@ -13,7 +13,6 @@ import { GalleryPage } from './pages/GalleryPage';
 import { NewsEventsPage } from './pages/NewsEventsPage';
 import { ContactPage } from './pages/ContactPage';
 import { JoinPage } from './pages/JoinPage';
-import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 
 export function App() {
@@ -34,7 +33,6 @@ export function App() {
             <Route path="/news-events" element={<NewsEventsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/join" element={<JoinPage />} />
-            <Route path="/admin" element={<AdminPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<NotFoundPage />} />

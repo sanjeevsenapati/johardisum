@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, MapPin, ShieldCheck, UserPlus } from 'lucide-react';
+import { Menu, X, MapPin, UserPlus } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useStore } from '../context/StoreContext';
 
@@ -31,14 +31,8 @@ export function Navbar() {
             <MapPin className="h-3.5 w-3.5 text-orange-400 shrink-0" />
             <span>Surya Market Complex, Gobarghati, Danagadi, Jajpur, Odisha – 755026</span>
           </div>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1 text-amber-300 hover:text-white transition-colors font-medium"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Admin CMS</span>
-            </Link>
+          <div className="text-amber-300/90 font-medium hidden sm:block">
+            Society cum Club • Community Empowerment &amp; Social Development
           </div>
         </div>
       </div>
