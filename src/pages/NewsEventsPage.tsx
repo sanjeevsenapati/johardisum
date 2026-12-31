@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Calendar, MapPin, ExternalLink } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { AnnouncementSection } from '../components/AnnouncementSection';
 import { useStore } from '../context/StoreContext';
 import { EventStatus } from '../types';
 
@@ -28,6 +29,8 @@ export function NewsEventsPage() {
         description="Stay informed about sports tournaments, social welfare drives, and community gatherings. Items marked Demo Sample are placeholders until official updates are published."
         breadcrumb="News & Events"
       />
+
+      <AnnouncementSection />
 
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">

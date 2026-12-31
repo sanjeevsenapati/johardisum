@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { AnnouncementSection } from '../components/AnnouncementSection';
 
 const FOCUS_AREAS = [
   {
@@ -181,6 +182,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Public Notice / Announcement (from notice.md) */}
+      <AnnouncementSection />
 
       {/* B. Introduction — Who We Are */}
       <section className="py-16 sm:py-20 bg-white border-b border-stone-200">
